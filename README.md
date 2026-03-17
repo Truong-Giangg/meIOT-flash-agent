@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# E-Commerce Web Application with AI-Powered Development Pipeline
+
+This is a Next.js-based e-commerce web application featuring an automated development pipeline using Aider AI and Gemini Flash model. When a GitHub issue is created, the AI agent automatically analyzes the issue, fixes the code, commits changes, and deploys to Vercel.
+
+## Features
+
+- Product catalog with add to cart functionality
+- Shopping cart management
+- Responsive design with Tailwind CSS
+- AI-powered code fixes via GitHub Issues
+- Automatic deployment to Vercel
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+
+- Python 3.9+ (for Aider)
+- GitHub repository with Actions enabled
+- Vercel account for deployment
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd <project-directory>
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-## Learn More
+### AI Pipeline Setup
 
-To learn more about Next.js, take a look at the following resources:
+1. **Set up GitHub Secrets:**
+   - `GEMINI_API_KEY`: Your Google Gemini API key
+   - `VERCEL_TOKEN`: Vercel deployment token
+   - `VERCEL_ORG_ID`: Vercel organization ID
+   - `VERCEL_PROJECT_ID`: Vercel project ID
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Configure Vercel:**
+   - Connect your GitHub repository to Vercel
+   - Set the build command to `npm run build`
+   - Set the output directory to `.next`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Create GitHub Issues:**
+   - Create issues describing bugs or features
+   - The AI agent will automatically process new issues and deploy fixes
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+├── app/
+│   ├── components/          # Reusable components
+│   ├── context/            # React context providers
+│   ├── data/               # Static data files
+│   ├── cart/               # Cart page
+│   ├── layout.tsx          # Root layout
+│   └── page.tsx            # Home page
+├── .github/
+│   └── workflows/          # GitHub Actions workflows
+├── .aider_history.md       # AI conversation history
+└── public/                 # Static assets
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## AI Development Workflow
+
+1. User creates a GitHub issue with bug report or feature request
+2. GitHub Action triggers on issue creation
+3. Aider AI analyzes the issue using Gemini Flash model
+4. AI generates and applies code fixes
+5. Changes are committed with reference to the issue
+6. Application is automatically deployed to Vercel
+7. Context is preserved in `.aider_history.md` for future issues
+
+## Technologies Used
+
+- **Frontend:** Next.js 14, React, TypeScript, Tailwind CSS
+- **AI:** Aider with Google Gemini Flash
+- **Deployment:** Vercel
+- **CI/CD:** GitHub Actions
+
+## Contributing
+
+Create a GitHub issue to report bugs or request features. The AI agent will assist with code fixes and improvements.
